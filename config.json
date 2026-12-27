@@ -1,0 +1,58 @@
+{
+  "rss_feeds": {
+    "UK Freebies, Trials & Prize Draws (LatestFreeStuff)": "https://www.latestfreestuff.co.uk/feed/",
+    "Open-Source AI & Python (GitHub Trending Weekly)": "https://mshibanami.github.io/GitHubTrendingRSS/weekly/python.xml",
+    "Tech & AI Launches (Show HN 100+ pts)": "https://hnrss.org/show?points=100"
+  },
+  "gambling_blocklist": [
+    "gambl",
+    "casino",
+    "bingo",
+    "free spins",
+    "no wagering",
+    "wager",
+    "betting",
+    "bookmaker",
+    "slots",
+    "poker",
+    "lottery",
+    "scratchcard"
+  ],
+  "prize_draw_signals": [
+    "competition",
+    "free-competitions",
+    "prize draw",
+    "win a ",
+    "sweepstake",
+    "raffle"
+  ],
+  "watchlist": [
+    "roguelike",
+    "manchester",
+    "stockport",
+    "garmin",
+    "train",
+    "balatro",
+    "hades",
+    "llm",
+    "mcp"
+  ],
+  "high_value_signals": {
+    "free trial": 2,
+    "100%": 2,
+    "voucher": 2,
+    "gift card": 2,
+    "cashback": 2,
+    "coffee": 1,
+    "food": 1,
+    "cinema": 2,
+    "museum": 2,
+    "ai": 1,
+    "agent": 1,
+    "python": 1,
+    "local": 1,
+    "open source": 2,
+    "open-source": 2
+  },
+  "seen_retention_days": 90
+}

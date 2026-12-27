@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+seen.json
+latest_digest.md
