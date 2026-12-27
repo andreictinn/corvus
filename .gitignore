@@ -4,3 +4,4 @@ __pycache__/
 .env
 seen.json
 latest_digest.md
+logs/

@@ -1,0 +1,58 @@
+name: Corvus Radar
+
+on:
+  schedule:
+    # Twice weekly: Sunday and Wednesday at 09:00 UTC
+    - cron: "0 9 * * 0,3"
+  workflow_dispatch:
+    inputs:
+      reset:
+        description: "Ignore seen.json and fetch everything fresh"
+        type: boolean
+        default: false
+
+jobs:
+  radar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Restore seen.json cache
+        uses: actions/cache@v4
+        with:
+          path: seen.json
+          key: corvus-seen-${{ github.run_id }}
+          restore-keys: |
+            corvus-seen-
+
+      - name: Run unit tests
+        run: python -m unittest -v
+
+      - name: Run Corvus radar
+        env:
+          CORVUS_NTFY_TOPIC: ${{ secrets.CORVUS_NTFY_TOPIC }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ "${{ inputs.reset }}" = "true" ]; then
+            python corvus.py --reset
+          else
+            python corvus.py
+          fi
+
+      - name: Upload digest and run logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: corvus-run-${{ github.run_number }}
+          path: |
+            latest_digest.md
+            logs/corvus.log
+            logs/runs.jsonl
+          retention-days: 14
+          if-no-files-found: ignore

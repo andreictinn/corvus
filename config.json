@@ -1,8 +1,17 @@
 {
   "rss_feeds": {
-    "UK Freebies, Trials & Prize Draws (LatestFreeStuff)": "https://www.latestfreestuff.co.uk/feed/",
-    "Open-Source AI & Python (GitHub Trending Weekly)": "https://mshibanami.github.io/GitHubTrendingRSS/weekly/python.xml",
-    "Tech & AI Launches (Show HN 100+ pts)": "https://hnrss.org/show?points=100"
+    "UK Freebies, Trials & Prize Draws (LatestFreeStuff)": {
+      "url": "https://www.latestfreestuff.co.uk/feed/",
+      "category": "deals"
+    },
+    "Open-Source AI & Python (GitHub Trending Weekly)": {
+      "url": "https://mshibanami.github.io/GitHubTrendingRSS/weekly/python.xml",
+      "category": "tech"
+    },
+    "Tech & AI Launches (Show HN 100+ pts)": {
+      "url": "https://hnrss.org/show?points=100",
+      "category": "tech"
+    }
   },
   "gambling_blocklist": [
     "gambl",
@@ -13,13 +22,16 @@
     "wager",
     "betting",
     "bookmaker",
-    "slots",
+    "slot machine",
+    "online slots",
+    "free slots",
     "poker",
     "lottery",
     "scratchcard"
   ],
   "prize_draw_signals": [
-    "competition",
+    "free competition",
+    "enter competition",
     "free-competitions",
     "prize draw",
     "win a ",
@@ -31,7 +43,9 @@
     "manchester",
     "stockport",
     "garmin",
-    "train",
+    "railcard",
+    "trainline",
+    "national rail",
     "balatro",
     "hades",
     "llm",
