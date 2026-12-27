@@ -20,6 +20,8 @@ ENV_FILE = BASE_DIR / ".env"
 CONFIG_FILE = BASE_DIR / "config.json"
 SEEN_FILE = BASE_DIR / "seen.json"
 DIGEST_FILE = BASE_DIR / "latest_digest.md"
+ARCHIVE_JSON_FILE = BASE_DIR / "archive.json"
+ARCHIVE_MD_FILE = BASE_DIR / "archive.md"
 LOGS_DIR = BASE_DIR / "logs"
 LOG_FILE = LOGS_DIR / "corvus.log"
 RUNS_LEDGER_FILE = LOGS_DIR / "runs.jsonl"
@@ -310,6 +312,98 @@ def save_seen(seen: dict[str, str]) -> None:
     SEEN_FILE.write_text(json.dumps(dict(sorted(seen.items())), indent=2) + "\n", encoding="utf-8")
 
 
+ARCHIVE_SECTIONS = [
+    ("tech", "Open-Source AI & Tech Repos"),
+    ("games", "Free PC Games"),
+    ("deals", "UK Freebies & Deals"),
+]
+
+
+def _md_cell(text: str) -> str:
+    """Escape pipes and collapse newlines so Markdown table rows stay intact."""
+    return re.sub(r"\s+", " ", (text or "").replace("|", r"\|")).strip()
+
+
+def load_archive() -> dict[str, dict]:
+    """Load the permanent deduplicated finds archive keyed by normalized URL."""
+    if not ARCHIVE_JSON_FILE.exists():
+        return {}
+    return json.loads(ARCHIVE_JSON_FILE.read_text(encoding="utf-8"))
+
+
+def render_archive_md(archive: dict[str, dict]) -> str:
+    """Render archive.json as a clean, categorized, newest-first Markdown catalog."""
+    today_iso = date.today().isoformat()
+    lines = [
+        "# Corvus 🐦‍⬛ Finds Archive",
+        "",
+        f"> Permanent, deduplicated log of all Corvus finds (**{len(archive)}** total · updated `{today_iso}`).",
+        "",
+    ]
+
+    for category, heading in ARCHIVE_SECTIONS:
+        rows = [entry for entry in archive.values() if entry.get("category") == category]
+        rows.sort(
+            key=lambda e: (e.get("first_seen", ""), e.get("score", 0), e.get("title", "").lower()),
+            reverse=True,
+        )
+        lines.append(f"## {heading} ({len(rows)})")
+        if not rows:
+            lines.append("- *(No finds archived yet)*\n")
+            continue
+
+        lines.append("| Date | Badge | Find | Notes |")
+        lines.append("| --- | --- | --- | --- |")
+        for entry in rows:
+            title = _md_cell(entry.get("title", "Untitled"))
+            url = entry.get("url", "")
+            link = f"[{title}]({url})" if url else title
+            note_parts = [entry.get("description") or entry.get("reason") or ""]
+            if entry.get("ends"):
+                note_parts.append(f"Ends {entry['ends']}")
+            if entry.get("fine_print"):
+                note_parts.append(f"🔍 {entry['fine_print']}")
+            notes = _md_cell(" · ".join(p for p in note_parts if p))
+            lines.append(f"| {entry.get('first_seen', '')} | {entry.get('badge', '')} | {link} | {notes} |")
+        lines.append("")
+
+    return "\n".join(lines)
+
+
+def update_archive(new_entries: list[dict]) -> int:
+    """Insert unseen finds into archive.json (preserving first_seen) and regenerate archive.md."""
+    archive = load_archive()
+    added = 0
+    for entry in new_entries:
+        url = clean_url(entry["url"])
+        if url not in archive:
+            archive[url] = dict(entry, url=url)
+            added += 1
+
+    if added > 0 or not ARCHIVE_MD_FILE.exists():
+        ARCHIVE_JSON_FILE.write_text(
+            json.dumps(dict(sorted(archive.items())), indent=2, ensure_ascii=False) + "\n",
+            encoding="utf-8",
+        )
+        ARCHIVE_MD_FILE.write_text(render_archive_md(archive), encoding="utf-8")
+    return added
+
+
+def print_archived_repos(limit: int = 20) -> None:
+    """Print archived Open-Source AI & Tech repos newest-first for quick reference."""
+    archive = load_archive()
+    repos = [e for e in archive.values() if e.get("category") == "tech"]
+    if not repos:
+        print("No archived tech/AI repos yet. Run Corvus first to populate archive.json.")
+        return
+
+    repos.sort(key=lambda e: (e.get("first_seen", ""), e.get("score", 0)), reverse=True)
+    print(f"Corvus Archived AI & Tech Repos (showing {min(limit, len(repos))} of {len(repos)}):")
+    for entry in repos[:limit]:
+        desc = f" — {entry['description']}" if entry.get("description") else ""
+        print(f"- [{entry.get('first_seen', '')}] {entry.get('badge', '')} {entry.get('title', '')} ({entry.get('url', '')}){desc}")
+
+
 def send_ntfy_alert(highlights: list[str], topic: str | None = None) -> bool:
     """Push high-signal finds to ntfy.sh if CORVUS_NTFY_TOPIC is configured (fail-open)."""
     resolved_topic = (topic if topic is not None else os.environ.get("CORVUS_NTFY_TOPIC", "")).strip()
@@ -434,6 +528,7 @@ def run_radar(reset: bool = False, dry_run: bool = False) -> None:
 
     lines = [f"# Corvus 🐦‍⬛ Digest — {today_iso}\n"]
     highlights: list[str] = []
+    archive_batch: list[dict] = []
     total_new = 0
     total_blocked = 0
     total_dupes = 0
@@ -507,15 +602,29 @@ def run_radar(reset: bool = False, dry_run: bool = False) -> None:
         else:
             for score, badge, reason, item in evaluated[:5]:
                 expiry = f" · ⏰ Ends {item['ends']}" if item.get("ends") else ""
+                fine_print = ""
                 fine_print_note = ""
                 if category == "deals" and score >= 4:
-                    fine_print = check_fine_print(item)
+                    fine_print = check_fine_print(item) or ""
                     if fine_print:
                         fine_print_note = f" · 🔍 {fine_print}"
                         total_fine_print += 1
                 lines.append(
                     f"- **{badge}** — [{item['title']}]({item['url']}){expiry}{fine_print_note} *(why: {reason})*"
                 )
+                archive_batch.append({
+                    "title": item["title"],
+                    "url": item["url"],
+                    "category": category,
+                    "source": name,
+                    "badge": badge,
+                    "score": score,
+                    "reason": reason,
+                    "description": item.get("description", ""),
+                    "first_seen": today_iso,
+                    "ends": item.get("ends", ""),
+                    "fine_print": fine_print,
+                })
                 if badge in ALERT_BADGES:
                     highlights.append(f"{badge} {item['title']} — {item['url']}")
                 seen[item["url"]] = today_iso
@@ -549,6 +658,7 @@ def run_radar(reset: bool = False, dry_run: bool = False) -> None:
     if not dry_run:
         DIGEST_FILE.write_text(digest, encoding="utf-8")
         save_seen(seen)
+        archived_added = update_archive(archive_batch)
         notified = send_ntfy_alert(highlights)
         append_run_record({
             "run_id": run_id,
@@ -558,6 +668,7 @@ def run_radar(reset: bool = False, dry_run: bool = False) -> None:
             "notified": notified,
             "totals": {
                 "new": total_new,
+                "archived": archived_added,
                 "blocked": total_blocked,
                 "deduped": total_dupes,
                 "overflow": total_overflow,
@@ -595,10 +706,13 @@ def main() -> None:
     parser.add_argument("--reset", action="store_true", help="Ignore seen.json and treat all fetched items as new.")
     parser.add_argument("--dry-run", action="store_true", help="Preview digest without writing seen.json, digest, or ledger.")
     parser.add_argument("--stats", nargs="?", const=7, type=int, metavar="N", help="Show health summary for the last N runs.")
+    parser.add_argument("--repos", nargs="?", const=20, type=int, metavar="N", help="List the last N archived AI & tech repos.")
     args = parser.parse_args()
 
     if args.stats is not None:
         print_run_stats(limit=args.stats)
+    elif args.repos is not None:
+        print_archived_repos(limit=args.repos)
     else:
         run_radar(reset=args.reset, dry_run=args.dry_run)
 

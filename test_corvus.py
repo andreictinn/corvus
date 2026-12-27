@@ -165,6 +165,8 @@ class TestCorvus(unittest.TestCase):
 
             with patch.object(corvus, "SEEN_FILE", seen_p), \
                  patch.object(corvus, "DIGEST_FILE", dig_p), \
+                 patch.object(corvus, "ARCHIVE_JSON_FILE", td_path / "archive.json"), \
+                 patch.object(corvus, "ARCHIVE_MD_FILE", td_path / "archive.md"), \
                  patch.object(corvus, "LOG_FILE", log_p), \
                  patch.object(corvus, "RUNS_LEDGER_FILE", ledger_p), \
                  patch.object(corvus, "load_config", return_value=mini_cfg), \
@@ -179,6 +181,8 @@ class TestCorvus(unittest.TestCase):
 
             with patch.object(corvus, "SEEN_FILE", seen_p), \
                  patch.object(corvus, "DIGEST_FILE", dig_p), \
+                 patch.object(corvus, "ARCHIVE_JSON_FILE", td_path / "archive.json"), \
+                 patch.object(corvus, "ARCHIVE_MD_FILE", td_path / "archive.md"), \
                  patch.object(corvus, "LOG_FILE", log_p), \
                  patch.object(corvus, "RUNS_LEDGER_FILE", ledger_p), \
                  patch.object(corvus, "load_config", return_value=mini_cfg), \
@@ -371,6 +375,98 @@ class TestCorvus(unittest.TestCase):
                 import os
                 self.assertEqual(os.environ["TEST_CORVUS_A"], "existing")
                 self.assertEqual(os.environ["TEST_CORVUS_B"], "quoted")
+
+    def test_archive_deduplicates_preserves_dates_categorizes_and_prints_repos(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            td_path = Path(td)
+            arch_json = td_path / "archive.json"
+            arch_md = td_path / "archive.md"
+
+            # Seed an existing older repo entry
+            existing = {
+                "https://github.com/org/old-repo": {
+                    "title": "org/old-repo",
+                    "url": "https://github.com/org/old-repo",
+                    "category": "tech",
+                    "source": "GitHub Trending",
+                    "badge": "🎯 Watchlist Hit",
+                    "score": 6,
+                    "reason": "watchlist:mcp, ai",
+                    "description": "Older MCP tool | fast",
+                    "first_seen": "2026-12-01",
+                    "ends": "",
+                    "fine_print": "",
+                }
+            }
+            arch_json.write_text(json.dumps(existing), encoding="utf-8")
+
+            # Try adding a duplicate of old-repo (different date) + one new repo + one game
+            new_entries = [
+                {
+                    "title": "org/old-repo",
+                    "url": "https://github.com/org/old-repo",
+                    "category": "tech",
+                    "source": "GitHub Trending",
+                    "badge": "👍 Solid Find",
+                    "score": 2,
+                    "reason": "ai",
+                    "description": "Should not overwrite first_seen",
+                    "first_seen": "2026-12-27",
+                    "ends": "",
+                    "fine_print": "",
+                },
+                {
+                    "title": "org/new-agent",
+                    "url": "https://github.com/org/new-agent",
+                    "category": "tech",
+                    "source": "Show HN",
+                    "badge": "🔥 Top Windfall",
+                    "score": 5,
+                    "reason": "open source, ai",
+                    "description": "Local Python agent",
+                    "first_seen": "2026-12-27",
+                    "ends": "",
+                    "fine_print": "",
+                },
+                {
+                    "title": "Hades",
+                    "url": "https://store.epicgames.com/en-GB/p/hades",
+                    "category": "games",
+                    "source": "Epic Games Free Now",
+                    "badge": "🎯 Watchlist Hit",
+                    "score": 8,
+                    "reason": "free full PC game, watchlist:hades",
+                    "description": "Roguelike",
+                    "first_seen": "2026-12-27",
+                    "ends": "2026-12-30",
+                    "fine_print": "",
+                },
+            ]
+
+            with patch.object(corvus, "ARCHIVE_JSON_FILE", arch_json), \
+                 patch.object(corvus, "ARCHIVE_MD_FILE", arch_md):
+                added = corvus.update_archive(new_entries)
+                self.assertEqual(added, 2)
+
+                saved = json.loads(arch_json.read_text(encoding="utf-8"))
+                self.assertEqual(len(saved), 3)
+                # Original date preserved (no duplicate, no overwrite)
+                self.assertEqual(saved["https://github.com/org/old-repo"]["first_seen"], "2026-12-01")
+
+                md = arch_md.read_text(encoding="utf-8")
+                self.assertIn("## Open-Source AI & Tech Repos", md)
+                self.assertIn("## Free PC Games", md)
+                # Newer repo appears before older repo, and pipe in description is escaped
+                self.assertLess(md.index("org/new-agent"), md.index("org/old-repo"))
+                self.assertIn(r"Older MCP tool \| fast", md)
+
+                buf = io.StringIO()
+                with redirect_stdout(buf):
+                    corvus.print_archived_repos(limit=10)
+                out = buf.getvalue()
+                self.assertIn("org/new-agent", out)
+                self.assertIn("org/old-repo", out)
+                self.assertNotIn("Hades", out)
 
 
 if __name__ == "__main__":
