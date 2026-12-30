@@ -1,4 +1,17 @@
 {
+  "https://github.com/0x0funky/agent-sprite-forge": {
+    "title": "0x0funky/agent-sprite-forge",
+    "url": "https://github.com/0x0funky/agent-sprite-forge",
+    "category": "tech",
+    "source": "Open-Source AI & Python (GitHub Trending Weekly)",
+    "badge": "👍 Solid Find",
+    "score": 2,
+    "reason": "agent",
+    "description": "Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole games you can play in the browser. Agent Sprite Forge Languages: English | 繁體中文 | 简体中文 | …",
+    "first_seen": "2026-12-30",
+    "ends": "",
+    "fine_print": ""
+  },
   "https://github.com/HKUDS/Vibe-Trading": {
     "title": "HKUDS/Vibe-Trading",
     "url": "https://github.com/HKUDS/Vibe-Trading",
@@ -22,6 +35,19 @@
     "reason": "general match",
     "description": "Best solution so far for configuring touch screens for Home Assistant - easy and beautiful! Would anyone recommend another solution? Comments URL: https://news.ycombinator.com/ite…",
     "first_seen": "2026-12-27",
+    "ends": "",
+    "fine_print": ""
+  },
+  "https://github.com/NVIDIA/NOCA": {
+    "title": "NVIDIA/NOCA",
+    "url": "https://github.com/NVIDIA/NOCA",
+    "category": "tech",
+    "source": "Open-Source AI & Python (GitHub Trending Weekly)",
+    "badge": "👍 Solid Find",
+    "score": 2,
+    "reason": "agent",
+    "description": "NVIDIA Open Computer Agent (NOCA): a computer-use agent and CLI for desktop, browser, and terminal workflows on isolated target machines. https://docs.nvidia.com/noca/docs/overvie…",
+    "first_seen": "2026-12-30",
     "ends": "",
     "fine_print": ""
   },
@@ -51,6 +77,19 @@
     "ends": "",
     "fine_print": ""
   },
+  "https://github.com/colombo-77/trapman": {
+    "title": "Show HN: Trapman – Endless honeypot maze for AI attack agents like ARTEX",
+    "url": "https://github.com/colombo-77/trapman",
+    "category": "tech",
+    "source": "Tech & AI Launches (Show HN 100+ pts)",
+    "badge": "👍 Solid Find",
+    "score": 2,
+    "reason": "ai",
+    "description": "So I looked at ARTEX and was shocked. I was thinking, what if I can build an infra world that unravels on the fly for attackers like ARTEX to keep them busy, slow them down and ea…",
+    "first_seen": "2026-12-30",
+    "ends": "",
+    "fine_print": ""
+  },
   "https://github.com/erfanzar/inferrex": {
     "title": "Show HN: Inferrax – Rust and Metal 4.1 LLM engine running 95B MoE in 23 GiB",
     "url": "https://github.com/erfanzar/inferrex",
@@ -74,6 +113,19 @@
     "reason": "ai, open source",
     "description": "The open source AI engineering platform for agents, LLMs, and ML models. MLflow enables teams of all sizes to debug, evaluate, monitor, and optimize production-quality AI applicat…",
     "first_seen": "2026-12-27",
+    "ends": "",
+    "fine_print": ""
+  },
+  "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill": {
+    "title": "nextlevelbuilder/ui-ux-pro-max-skill",
+    "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+    "category": "tech",
+    "source": "Open-Source AI & Python (GitHub Trending Weekly)",
+    "badge": "👍 Solid Find",
+    "score": 2,
+    "reason": "ai",
+    "description": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms. https://www.uupm.cc/ UI UX Pro Max 🇦🇿 Azərbaycanca | 🇸🇦 العربية | 🇮🇩 Bahas…",
+    "first_seen": "2026-12-30",
     "ends": "",
     "fine_print": ""
   },
@@ -103,6 +155,32 @@
     "ends": "",
     "fine_print": ""
   },
+  "https://john-leitch.github.io/win31.html": {
+    "title": "Show HN: Windows 3.1 ported to WebAssembly, no emulator or VM",
+    "url": "https://john-leitch.github.io/win31.html",
+    "category": "tech",
+    "source": "Tech & AI Launches (Show HN 100+ pts)",
+    "badge": "🧪 Worth a Look",
+    "score": 1,
+    "reason": "general match",
+    "description": "This is a port of Windows 3.1 to WebAssembly. No emulation or VM. Well, except for the WASM VM, but you get what I mean. This is a fairly complete port, done with Opus 5.6. Apps, …",
+    "first_seen": "2026-12-30",
+    "ends": "",
+    "fine_print": ""
+  },
+  "https://kantiai.com/": {
+    "title": "Show HN: Kanti TTS – 254KB CPU-Only, Open-Source Neural TTS Model",
+    "url": "https://kantiai.com/",
+    "category": "tech",
+    "source": "Tech & AI Launches (Show HN 100+ pts)",
+    "badge": "👍 Solid Find",
+    "score": 3,
+    "reason": "open-source",
+    "description": "Kanti TTS is an open-source series of extremely small neural text-to-speech models that are optimized for clean and high quality speech of commonly used words. We are excited to l…",
+    "first_seen": "2026-12-30",
+    "ends": "",
+    "fine_print": ""
+  },
   "https://mackgrenfell.com/berlin-wall": {
     "title": "Show HN: I rebuilt 5.3 km of the Berlin Wall in 3D, with its 1984 graffiti",
     "url": "https://mackgrenfell.com/berlin-wall",
@@ -114,6 +192,32 @@
     "description": "Article URL: https://mackgrenfell.com/berlin-wall Comments URL: https://news.ycombinator.com/item?id=51035998 Points: 305 # Comments: 101",
     "first_seen": "2026-12-27",
     "ends": "",
+    "fine_print": ""
+  },
+  "https://melb.now/": {
+    "title": "Show HN: Melbourne in 3D, with its real trams, trains and buses moving live",
+    "url": "https://melb.now/",
+    "category": "tech",
+    "source": "Tech & AI Launches (Show HN 100+ pts)",
+    "badge": "🧪 Worth a Look",
+    "score": 1,
+    "reason": "general match",
+    "description": "Article URL: https://melb.now/ Comments URL: https://news.ycombinator.com/item?id=51099219 Points: 132 # Comments: 60",
+    "first_seen": "2026-12-30",
+    "ends": "",
+    "fine_print": ""
+  },
+  "https://store.epicgames.com/en-GB/p/another-crabs-treasure-643c46": {
+    "title": "Another Crab's Treasure",
+    "url": "https://store.epicgames.com/en-GB/p/another-crabs-treasure-643c46",
+    "category": "games",
+    "source": "Epic Games Free Now",
+    "badge": "🔥 Top Windfall",
+    "score": 4,
+    "reason": "free full PC game",
+    "description": "Another Crab's Treasure",
+    "first_seen": "2026-12-30",
+    "ends": "2026-12-31 16:00 UTC",
     "fine_print": ""
   },
   "https://store.epicgames.com/en-GB/p/monument-valley-3-e8f642": {
@@ -129,6 +233,19 @@
     "ends": "2026-12-28 16:00 UTC",
     "fine_print": ""
   },
+  "https://www.adriankrebs.ch/blog/holiday-shutdowns/": {
+    "title": "Show HN: Websites that closed for the holidays for security reasons",
+    "url": "https://www.adriankrebs.ch/blog/holiday-shutdowns/",
+    "category": "tech",
+    "source": "Tech & AI Launches (Show HN 100+ pts)",
+    "badge": "🧪 Worth a Look",
+    "score": 1,
+    "reason": "general match",
+    "description": "Article URL: https://www.adriankrebs.ch/blog/holiday-shutdowns/ Comments URL: https://news.ycombinator.com/item?id=51117176 Points: 274 # Comments: 169",
+    "first_seen": "2026-12-30",
+    "ends": "",
+    "fine_print": ""
+  },
   "https://www.adriankrebs.ch/hn-lab-sentiment/": {
     "title": "Show HN: Tracking HN sentiment on AI labs and their models",
     "url": "https://www.adriankrebs.ch/hn-lab-sentiment/",
@@ -140,6 +257,19 @@
     "description": "Article URL: https://www.adriankrebs.ch/hn-lab-sentiment/ Comments URL: https://news.ycombinator.com/item?id=51026332 Points: 496 # Comments: 246",
     "first_seen": "2026-12-27",
     "ends": "",
+    "fine_print": ""
+  },
+  "https://www.gamerpower.com/open/annas-quest-gog-giveaway": {
+    "title": "Anna's Quest (GOG) Giveaway (PC, GOG, worth $19.99)",
+    "url": "https://www.gamerpower.com/open/annas-quest-gog-giveaway",
+    "category": "games",
+    "source": "Free PC Games (GamerPower)",
+    "badge": "🔥 Top Windfall",
+    "score": 4,
+    "reason": "free full PC game",
+    "description": "Anna's Quest is a hand-drawn point-and-click adventure, and it's free on GOG right now. Anna has a long journey home through a dark fairytale world full of puzzles. Claim it befor…",
+    "first_seen": "2026-12-30",
+    "ends": "2027-01-02",
     "fine_print": ""
   },
   "https://www.gamerpower.com/open/hotdog-killer-itch-io-giveaway": {
@@ -207,6 +337,19 @@
     "ends": "2027-01-02",
     "fine_print": ""
   },
+  "https://www.gamerpower.com/open/two-skateboards-driving-simulator-epic-games-giveaway": {
+    "title": "Two Skateboards Driving Simulator (Epic Games) Giveaway (PC, Epic Games Store, worth $1.79)",
+    "url": "https://www.gamerpower.com/open/two-skateboards-driving-simulator-epic-games-giveaway",
+    "category": "games",
+    "source": "Free PC Games (GamerPower)",
+    "badge": "🔥 Top Windfall",
+    "score": 4,
+    "reason": "free full PC game",
+    "description": "Two Skateboards Driving Simulator is free on the Epic Games Store right now. Yes, you drive two skateboards at once — a small little driving sim that's exactly as chaotic as it so…",
+    "first_seen": "2026-12-30",
+    "ends": "2027-01-10",
+    "fine_print": ""
+  },
   "https://www.latestfreestuff.co.uk/free-fashion-stuff/free-maybelline-sky-high-sparkle-mascara/": {
     "title": "Free Maybelline Sky High Sparkle Mascara",
     "url": "https://www.latestfreestuff.co.uk/free-fashion-stuff/free-maybelline-sky-high-sparkle-mascara/",
@@ -217,6 +360,19 @@
     "reason": "cashback",
     "description": "Join TopCashback today and get a FREE Maybelline Lash Sensational Sky High Diamond Mascara after cashback! Sparkle like the star you are with every blink… Read More › The post Fre…",
     "first_seen": "2026-12-27",
+    "ends": "",
+    "fine_print": ""
+  },
+  "https://www.latestfreestuff.co.uk/free-food-and-drink/free-bottle-of-whisky-worth-35/": {
+    "title": "Free Bottle Of Whisky (Worth £35)",
+    "url": "https://www.latestfreestuff.co.uk/free-food-and-drink/free-bottle-of-whisky-worth-35/",
+    "category": "deals",
+    "source": "UK Freebies, Trials & Prize Draws (LatestFreeStuff)",
+    "badge": "🧪 Worth a Look",
+    "score": 1,
+    "reason": "general match",
+    "description": "Looking for a stocking filler with a difference this Christmas? Claim a free bottle of whisky from the UK’s newest whisky club, Whisky52. You’ll receive… Read More › The post Free…",
+    "first_seen": "2026-12-30",
     "ends": "",
     "fine_print": ""
   },
@@ -246,6 +402,19 @@
     "ends": "",
     "fine_print": ""
   },
+  "https://www.latestfreestuff.co.uk/free-health-and-beauty/free-influenster-box/": {
+    "title": "Free Influenster Beauty Box, Electronics, Perfume & More",
+    "url": "https://www.latestfreestuff.co.uk/free-health-and-beauty/free-influenster-box/",
+    "category": "deals",
+    "source": "UK Freebies, Trials & Prize Draws (LatestFreeStuff)",
+    "badge": "🧪 Worth a Look",
+    "score": 1,
+    "reason": "general match",
+    "description": "Influenster are giving away FREE boxes of samples for you to try out at home! In the past, these boxes have featured samples from big… Read More › The post Free Influenster Beauty…",
+    "first_seen": "2026-12-30",
+    "ends": "",
+    "fine_print": ""
+  },
   "https://www.latestfreestuff.co.uk/free-health-and-beauty/free-jo-malone-beauty-treatment/": {
     "title": "Free Jo Malone Beauty Treatment",
     "url": "https://www.latestfreestuff.co.uk/free-health-and-beauty/free-jo-malone-beauty-treatment/",
@@ -256,6 +425,45 @@
     "reason": "general match",
     "description": "Jo Malone are giving away FREE in-store beauty treatments and services, including a 20-minute hand and arm massage, and a 15-minute consultation to help you… Read More › The post …",
     "first_seen": "2026-12-27",
+    "ends": "",
+    "fine_print": ""
+  },
+  "https://www.latestfreestuff.co.uk/free-health-and-beauty/free-teeth-whitening-strips-worth-35/": {
+    "title": "Free Teeth Whitening Strips (Worth £35)",
+    "url": "https://www.latestfreestuff.co.uk/free-health-and-beauty/free-teeth-whitening-strips-worth-35/",
+    "category": "deals",
+    "source": "UK Freebies, Trials & Prize Draws (LatestFreeStuff)",
+    "badge": "🧪 Worth a Look",
+    "score": 1,
+    "reason": "general match",
+    "description": "Box Aroma are now giving away a FREE pack of teeth whitening strips, valued at £35, for a limited time! Save on looking amazing with… Read More › The post Free Teeth Whitening Str…",
+    "first_seen": "2026-12-30",
+    "ends": "",
+    "fine_print": ""
+  },
+  "https://www.latestfreestuff.co.uk/free-make-up/free-clinique-beauty-services/": {
+    "title": "Free Clinique Beauty Services",
+    "url": "https://www.latestfreestuff.co.uk/free-make-up/free-clinique-beauty-services/",
+    "category": "deals",
+    "source": "UK Freebies, Trials & Prize Draws (LatestFreeStuff)",
+    "badge": "🧪 Worth a Look",
+    "score": 1,
+    "reason": "general match",
+    "description": "Clinique are now offering the chance to enjoy a FREE in-store beauty service, and they’re super easy to claim! From dermatologist-developed solutions for your skincare… Read More …",
+    "first_seen": "2026-12-30",
+    "ends": "",
+    "fine_print": ""
+  },
+  "https://www.latestfreestuff.co.uk/make-money/earn-free-cash-playing-games-on-kashkick/": {
+    "title": "Earn Free Cash Playing Games On Kashkick",
+    "url": "https://www.latestfreestuff.co.uk/make-money/earn-free-cash-playing-games-on-kashkick/",
+    "category": "deals",
+    "source": "UK Freebies, Trials & Prize Draws (LatestFreeStuff)",
+    "badge": "🧪 Worth a Look",
+    "score": 1,
+    "reason": "general match",
+    "description": "KashKick is giving UK users the chance to earn FREE cash just for playing games they already enjoy. Signing up takes less than a minute.… Read More › The post Earn Free Cash Playi…",
+    "first_seen": "2026-12-30",
     "ends": "",
     "fine_print": ""
   },

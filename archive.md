@@ -1,10 +1,18 @@
 # Corvus 🐦‍⬛ Finds Archive
 
-> Permanent, deduplicated log of all Corvus finds (**21** total · updated `2026-12-27`).
+> Permanent, deduplicated log of all Corvus finds (**37** total · updated `2026-12-30`).
 
-## Open-Source AI & Tech Repos (10)
+## Open-Source AI & Tech Repos (18)
 | Date | Badge | Find | Notes |
 | --- | --- | --- | --- |
+| 2026-12-30 | 👍 Solid Find | [Show HN: Kanti TTS – 254KB CPU-Only, Open-Source Neural TTS Model](https://kantiai.com/) | Kanti TTS is an open-source series of extremely small neural text-to-speech models that are optimized for clean and high quality speech of commonly used words. We are excited to l… |
+| 2026-12-30 | 👍 Solid Find | [Show HN: Trapman – Endless honeypot maze for AI attack agents like ARTEX](https://github.com/colombo-77/trapman) | So I looked at ARTEX and was shocked. I was thinking, what if I can build an infra world that unravels on the fly for attackers like ARTEX to keep them busy, slow them down and ea… |
+| 2026-12-30 | 👍 Solid Find | [NVIDIA/NOCA](https://github.com/NVIDIA/NOCA) | NVIDIA Open Computer Agent (NOCA): a computer-use agent and CLI for desktop, browser, and terminal workflows on isolated target machines. https://docs.nvidia.com/noca/docs/overvie… |
+| 2026-12-30 | 👍 Solid Find | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | An AI skill that provides design intelligence for building professional UI/UX across multiple platforms. https://www.uupm.cc/ UI UX Pro Max 🇦🇿 Azərbaycanca \| 🇸🇦 العربية \| 🇮🇩 Bahas… |
+| 2026-12-30 | 👍 Solid Find | [0x0funky/agent-sprite-forge](https://github.com/0x0funky/agent-sprite-forge) | Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole games you can play in the browser. Agent Sprite Forge Languages: English \| 繁體中文 \| 简体中文 \| … |
+| 2026-12-30 | 🧪 Worth a Look | [Show HN: Windows 3.1 ported to WebAssembly, no emulator or VM](https://john-leitch.github.io/win31.html) | This is a port of Windows 3.1 to WebAssembly. No emulation or VM. Well, except for the WASM VM, but you get what I mean. This is a fairly complete port, done with Opus 5.6. Apps, … |
+| 2026-12-30 | 🧪 Worth a Look | [Show HN: Websites that closed for the holidays for security reasons](https://www.adriankrebs.ch/blog/holiday-shutdowns/) | Article URL: https://www.adriankrebs.ch/blog/holiday-shutdowns/ Comments URL: https://news.ycombinator.com/item?id=51117176 Points: 274 # Comments: 169 |
+| 2026-12-30 | 🧪 Worth a Look | [Show HN: Melbourne in 3D, with its real trams, trains and buses moving live](https://melb.now/) | Article URL: https://melb.now/ Comments URL: https://news.ycombinator.com/item?id=51099219 Points: 132 # Comments: 60 |
 | 2026-12-27 | 🎯 Watchlist Hit | [sickn33/agentic-awesome-skills](https://github.com/sickn33/agentic-awesome-skills) | 3,978+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection and plan preview. CLI, MCP and plugins.… |
 | 2026-12-27 | 🎯 Watchlist Hit | [NVIDIA/garak](https://github.com/NVIDIA/garak) | the LLM vulnerability scanner https://discord.gg/uVch4puUCs garak, LLM vulnerability scanner Generative AI Red-teaming & Assessment Kit garak checks if an LLM-backed application c… |
 | 2026-12-27 | 🎯 Watchlist Hit | [Show HN: Inferrax – Rust and Metal 4.1 LLM engine running 95B MoE in 23 GiB](https://github.com/erfanzar/inferrex) | Article URL: https://github.com/erfanzar/inferrex Comments URL: https://news.ycombinator.com/item?id=51022963 Points: 338 # Comments: 109 |
@@ -16,9 +24,12 @@
 | 2026-12-27 | 🧪 Worth a Look | [Show HN: Touch screens for Home Assistant – esphome / lvgl](https://github.com/MaxGramser/homeassistant_espscreen) | Best solution so far for configuring touch screens for Home Assistant - easy and beautiful! Would anyone recommend another solution? Comments URL: https://news.ycombinator.com/ite… |
 | 2026-12-27 | 🧪 Worth a Look | [Show HN: I rebuilt 5.3 km of the Berlin Wall in 3D, with its 1984 graffiti](https://mackgrenfell.com/berlin-wall) | Article URL: https://mackgrenfell.com/berlin-wall Comments URL: https://news.ycombinator.com/item?id=51035998 Points: 305 # Comments: 101 |
 
-## Free PC Games (6)
+## Free PC Games (9)
 | Date | Badge | Find | Notes |
 | --- | --- | --- | --- |
+| 2026-12-30 | 🔥 Top Windfall | [Two Skateboards Driving Simulator (Epic Games) Giveaway (PC, Epic Games Store, worth $1.79)](https://www.gamerpower.com/open/two-skateboards-driving-simulator-epic-games-giveaway) | Two Skateboards Driving Simulator is free on the Epic Games Store right now. Yes, you drive two skateboards at once — a small little driving sim that's exactly as chaotic as it so… · Ends 2027-01-10 |
+| 2026-12-30 | 🔥 Top Windfall | [Another Crab's Treasure](https://store.epicgames.com/en-GB/p/another-crabs-treasure-643c46) | Another Crab's Treasure · Ends 2026-12-31 16:00 UTC |
+| 2026-12-30 | 🔥 Top Windfall | [Anna's Quest (GOG) Giveaway (PC, GOG, worth $19.99)](https://www.gamerpower.com/open/annas-quest-gog-giveaway) | Anna's Quest is a hand-drawn point-and-click adventure, and it's free on GOG right now. Anna has a long journey home through a dark fairytale world full of puzzles. Claim it befor… · Ends 2027-01-02 |
 | 2026-12-27 | 🔥 Top Windfall | [Together After Dark (Epic Games) Giveaway (PC, Epic Games Store, worth $2.99)](https://www.gamerpower.com/open/together-after-dark-epic-games-giveaway) | Who does not like to dive deep into a dark and dangerous forest? Together After Dark is free on Epic Games Store until January 2! Together After Dark is a co-op survival game for … · Ends 2027-01-02 |
 | 2026-12-27 | 🔥 Top Windfall | [The Seven Enchantments (Epic Games) Giveaway (PC, Epic Games Store, worth $9.99)](https://www.gamerpower.com/open/the-seven-enchantments-epic-games-giveaway) | Explore a cursed village today! The Seven Enchantments is free on the Epic Games Store through a special developer giveaway. The Seven Enchantments is a first-person folk horror a… · Ends 2026-12-29 |
 | 2026-12-27 | 🔥 Top Windfall | [Monument Valley 3](https://store.epicgames.com/en-GB/p/monument-valley-3-e8f642) | Monument Valley 3 · Ends 2026-12-28 16:00 UTC |
@@ -26,9 +37,14 @@
 | 2026-12-27 | 🔥 Top Windfall | [Labyrinthine Dreams (Itch.io) Giveaway (PC, Itch.io, worth $5.00)](https://www.gamerpower.com/open/labyrinthine-dreams-itch-io-giveaway) | Labyrinthine Dreams is a puzzle adventure through Beth's dreams and nightmares. It's free on itch.io during the winter sale. Work through the mazes and figure out what's haunting … · Ends 2027-01-05 |
 | 2026-12-27 | 🔥 Top Windfall | [Hotdog Killer (Itch.io) Giveaway (PC, Itch.io, worth $3.50)](https://www.gamerpower.com/open/hotdog-killer-itch-io-giveaway) | Hotdog Killer is exactly as silly as it sounds. It's free on itch.io right now, so grab the full game while the sale lasts. A weird little indie to add to the pile. · Ends 2027-01-01 |
 
-## UK Freebies & Deals (5)
+## UK Freebies & Deals (10)
 | Date | Badge | Find | Notes |
 | --- | --- | --- | --- |
+| 2026-12-30 | 🧪 Worth a Look | [Free Teeth Whitening Strips (Worth £35)](https://www.latestfreestuff.co.uk/free-health-and-beauty/free-teeth-whitening-strips-worth-35/) | Box Aroma are now giving away a FREE pack of teeth whitening strips, valued at £35, for a limited time! Save on looking amazing with… Read More › The post Free Teeth Whitening Str… |
+| 2026-12-30 | 🧪 Worth a Look | [Free Influenster Beauty Box, Electronics, Perfume & More](https://www.latestfreestuff.co.uk/free-health-and-beauty/free-influenster-box/) | Influenster are giving away FREE boxes of samples for you to try out at home! In the past, these boxes have featured samples from big… Read More › The post Free Influenster Beauty… |
+| 2026-12-30 | 🧪 Worth a Look | [Free Clinique Beauty Services](https://www.latestfreestuff.co.uk/free-make-up/free-clinique-beauty-services/) | Clinique are now offering the chance to enjoy a FREE in-store beauty service, and they’re super easy to claim! From dermatologist-developed solutions for your skincare… Read More … |
+| 2026-12-30 | 🧪 Worth a Look | [Free Bottle Of Whisky (Worth £35)](https://www.latestfreestuff.co.uk/free-food-and-drink/free-bottle-of-whisky-worth-35/) | Looking for a stocking filler with a difference this Christmas? Claim a free bottle of whisky from the UK’s newest whisky club, Whisky52. You’ll receive… Read More › The post Free… |
+| 2026-12-30 | 🧪 Worth a Look | [Earn Free Cash Playing Games On Kashkick](https://www.latestfreestuff.co.uk/make-money/earn-free-cash-playing-games-on-kashkick/) | KashKick is giving UK users the chance to earn FREE cash just for playing games they already enjoy. Signing up takes less than a minute.… Read More › The post Earn Free Cash Playi… |
 | 2026-12-27 | 👍 Solid Find | [Free Maybelline Sky High Sparkle Mascara](https://www.latestfreestuff.co.uk/free-fashion-stuff/free-maybelline-sky-high-sparkle-mascara/) | Join TopCashback today and get a FREE Maybelline Lash Sensational Sky High Diamond Mascara after cashback! Sparkle like the star you are with every blink… Read More › The post Fre… |
 | 2026-12-27 | 👍 Solid Find | [Free Costa Coffee Drink](https://www.latestfreestuff.co.uk/free-food-and-drink/free-costa-coffee-drink-5/) | Spar are giving away FREE Costa coffees tomorrow, Wednesday 25th December, to help spread some festive joy to those who may be spending Christmas alone.… Read More › The post Free… |
 | 2026-12-27 | 🧪 Worth a Look | [Nordic Spirit Samples – Only £1.50 + Free Delivery](https://www.latestfreestuff.co.uk/top-20-freebies/nordic-spirit-sample-only-75p-free-delivery/) | Nordic Spirit is offering new and existing customers the chance to try its nicotine mini cans from only £1.50. Nordic Spirit’s soft white nicotine pouches… Read More › The post No… |
